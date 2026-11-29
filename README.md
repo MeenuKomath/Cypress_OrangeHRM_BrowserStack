@@ -11,7 +11,7 @@ An end-to-end BDD test automation framework built with **Cypress**, **JavaScript
 * **Data-Driven Testing:** Supports external test data from **Excel (`.xlsx`)**, **CSV (`papaparse`)**, and **JSON** fixtures
 * **Action & Data Logging:** Synchronized logging (`cy.logAction` & `cy.logTestData`) capturing step actions, masked credentials, and active data rows across the Cypress runner, CI console, and HTML reports
 * **Reporting:** `multiple-cucumber-html-reporter` aggregating parallel runs with embedded failure screenshots
-* **Cloud Cross-Browser & CI/CD:** Parallel execution across **Windows 10 (Chrome 128)** and **OS X Catalina (Edge 126)** on **BrowserStack**, automated via **GitHub Actions**
+* **Cloud Cross-Browser & CI/CD:** Parallel execution across **Windows 11 (Chrome 147)** and **OS X Tahoe (Edge 158)** on **BrowserStack**, automated via **GitHub Actions**
 
 ---
 
