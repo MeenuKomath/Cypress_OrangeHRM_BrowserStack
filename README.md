@@ -5,7 +5,7 @@ An end-to-end BDD test automation framework built with **Cypress**, **JavaScript
 ---
 
 ## Tech Stack & Key Features
-* **Test Runner & Language:** Cypress (`v16+`) with JavaScript & `esbuild` bundler
+* **Test Runner & Language:** Cypress (`v15+`) with JavaScript & `esbuild` bundler
 * **BDD Framework:** `@badeball/cypress-cucumber-preprocessor` (`v24+`) using Gherkin `.feature` files
 * **Design Pattern:** Page Object Model (POM) separating UI locators/actions from step definitions
 * **Data-Driven Testing:** Supports external test data from **Excel (`.xlsx`)**, **CSV (`papaparse`)**, and **JSON** fixtures
@@ -99,8 +99,8 @@ orangehrm_cypress_cucumber_browserstack/
 ## Parallel Cross-Browser Execution (BrowserStack & GitHub Actions)
 
 ### Configured Browser/OS Matrix (`browserstack.json`)
-* **Windows 10** — Chrome `128`
-* **OS X Catalina** — Edge `126`
+* **Windows 11** — Chrome `147`
+* **OS X Tahoe** — Edge `158`
 
 ### GitHub Actions CI/CD Setup
 1. Navigate to your GitHub repository → **Settings → Secrets and variables → Actions**.
