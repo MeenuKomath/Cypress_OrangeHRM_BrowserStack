@@ -1,0 +1,78 @@
+name: OrangeHRM Cypress Cucumber CI - BrowserStack Parallel
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  browserstack-e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout code including Excel, CSV, and JSON test data
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js and cache npm packages
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      # 3. Install project dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # 4. Run Cypress Cucumber tests in parallel on BrowserStack
+      - name: Run Tests on BrowserStack
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          CYPRESS_adminUsername: ${{ secrets.ADMIN_USERNAME }}
+          CYPRESS_adminPassword: ${{ secrets.ADMIN_PASSWORD }}
+        run: npx browserstack-cypress run --sync
+
+      # 5. Generate Cucumber HTML report (runs even if tests fail)
+      - name: Generate Cucumber HTML Report
+        if: always()
+        run: npm run report:generate
+
+      # 6. Upload HTML report, BrowserStack results, logs & media as GitHub artifacts
+      - name: Upload Cucumber HTML Report & Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orangehrm-cucumber-report-${{ github.run_number }}
+          if-no-files-found: warn
+          path: |
+            cypress/reports/
+            cypress/screenshots/
+            cypress/videos/
+            cypress/logs/
+            results/
+          retention-days: 14
+
+      # 7. Publish HTML Report to GitHub Pages (creates a live clickable URL)
+      - name: Deploy Report to GitHub Pages
+        if: always() && hashFiles('cypress/reports/html-report/index.html') != ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./cypress/reports/html-report
+          publish_branch: gh-pages
+          force_orphan: true
+
+      # 8. Print live clickable report link in GitHub Actions Summary
+      - name: Add Live Report Link to Job Summary
+        if: always()
+        run: |
+          echo "### 📊 Test Execution Reports" >> $GITHUB_STEP_SUMMARY
+          echo "- **Live Cucumber HTML Report:** https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> $GITHUB_STEP_SUMMARY
+          echo "- **BrowserStack Automate Dashboard:** https://browserstack.com" >> $GITHUB_STEP_SUMMARY

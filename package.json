@@ -1,0 +1,50 @@
+{
+  "name": "orangehrm_cypress_cucumber_browserstack",
+  "version": "1.0.0",
+  "description": "OrangeHRM Cypress Cucumber POM Framework",
+  "scripts": {
+    "cy:run": "cypress run --browser chrome",
+    "postcy:run": "node generate-report.js",
+    "test": "npm run cy:run",
+    "test:login": "cypress run --browser chrome --spec cypress/e2e/features/login.feature & node generate-report.js",
+    "test:pim": "cypress run --browser chrome --spec cypress/e2e/features/pim.feature & node generate-report.js",
+    "test:claim": "cypress run --browser chrome --spec cypress/e2e/features/claimAdmin.feature & node generate-report.js",
+    "test:browserstack": "browserstack-cypress run --sync",
+    "posttest:browserstack": "node generate-report.js",
+    "report:generate": "node generate-report.js",
+    "test:ci": "npm run test:browserstack"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
+    "@cypress/webpack-preprocessor": "^8.0.0",
+    "browserstack-cypress-cli": "^1.38.0",
+    "cypress": "^15.21.2",
+    "cypress-on-fix": "^1.1.0",
+    "esbuild": "^0.24.0",
+    "multiple-cucumber-html-reporter": "^4.6.0",
+    "papaparse": "^5.4.1",
+    "webpack": "^5.113.0",
+    "xlsx": "^0.18.5"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.{js,mjs,ts,tsx}",
+      "cypress/e2e/stepDefinitions/**/*.{js,mjs,ts,tsx}",
+      "cypress/e2e/steps/**/*.{js,mjs,ts,tsx}",
+      "cypress/support/step_definitions/**/*.{js,mjs,ts,tsx}",
+      "cypress/e2e/features/**/[filepath]/**/*.{js,mjs,ts,tsx}"
+    ],
+    "state": {
+      "softErrors": true
+    },
+    "json": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-json/results.json"
+    },
+    "messages": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-messages/messages.ndjson"
+    }
+  }
+}

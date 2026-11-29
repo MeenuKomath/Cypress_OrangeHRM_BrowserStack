@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Cypress Test Artifacts & Logs
+cypress/videos/
+cypress/screenshots/
+cypress/reports/
+cypress/logs/
+
+# BrowserStack Local Logs & Temp Files
+log/
+results/
+browserstack-artifacts/
+*.log
+
+# Environment & Secrets (Never commit credentials)
+.env
+.env.*
+cypress.env.json
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vs/

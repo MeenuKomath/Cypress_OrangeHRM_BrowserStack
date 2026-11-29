@@ -1,0 +1,13 @@
+{
+  "stepDefinitions": [
+    "cypress/e2e/step_definitions/**/*.{js,mjs,ts,tsx}",
+    "cypress/support/step_definitions/**/*.{js,mjs,ts,tsx}"
+  ],
+  "state": {
+    "softErrors": true
+  },
+  "json": {
+    "enabled": true,
+    "output": "cypress/reports/cucumber-json/results.json"
+  }
+}
